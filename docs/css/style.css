@@ -18,3 +18,9 @@ details summary::-webkit-details-marker{display:none;}
 .footer-inner{max-width:680px;margin:0 auto;text-align:center;line-height:1.7;}
 .footer-inner a{color:#9CA3AF;}
 select{font-size:.95rem;}
+/* 사이드바 광고 */
+.page-with-sidebar{max-width:1060px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start;}
+.tool-sidebar{position:sticky;top:76px;margin-top:20px;}
+.tool-sidebar .ad-banner{margin:0;}
+@media(min-width:1025px){.page-with-sidebar .container{max-width:none!important;}}
+@media(max-width:1024px){.page-with-sidebar{display:block;padding:0;}.tool-sidebar{display:none;}}

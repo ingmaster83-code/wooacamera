@@ -83,6 +83,12 @@ def page_head(title, desc, canonical, root, extra_ld=""):
 """
 
 
+def wrap_side(body):
+    """본문을 사이드바 광고 그리드로 감싼다(정적 AdSense 슬롯)."""
+    return ('<div class="page-with-sidebar"><div style="min-width:0">' + body
+            + '</div><aside class="tool-sidebar">' + ad_banner() + '</aside></div>\n')
+
+
 def footer_html(root):
     return f"""{COUPANG_HTML}
 <footer class="site-footer">
@@ -203,7 +209,7 @@ document.getElementById('camSearch').addEventListener('input', function(e){{
 </script>
 """
     head = page_head(title, desc, canonical, "../")
-    return head + "<body>\n\n" + HEADER_TMPL.format(root="../") + "\n" + body + footer_html("../")
+    return head + "<body>\n\n" + HEADER_TMPL.format(root="../") + "\n" + wrap_side(body) + footer_html("../")
 
 
 def gen_index(groups, total):
@@ -249,7 +255,7 @@ def gen_index(groups, total):
 </style>
 """
     head = page_head(title, desc, canonical, "")
-    return head + "<body>\n\n" + HEADER_TMPL.format(root="") + "\n" + body + footer_html("")
+    return head + "<body>\n\n" + HEADER_TMPL.format(root="") + "\n" + body[:body.index('<div class="container"')] + wrap_side(body[body.index('<div class="container"'):]) + footer_html("")
 
 
 def gen_about():
