@@ -337,3 +337,6 @@ if __name__ == "__main__":
     # 읍면동·도로별 페이지와 연결 블록
     import add_area_pages
     add_area_pages.run()
+    # 제한속도·단속구분·설치연도별 페이지
+    import add_attr_pages
+    add_attr_pages.run()
